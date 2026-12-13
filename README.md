@@ -30,6 +30,51 @@ Nuance Labs' **Emma** and **Nora** AI personas run as a real-time browser video 
 
 ---
 
+## App Previews
+
+<table>
+  <tr>
+    <td width="25%" align="center" valign="top">
+      <a href="docs/screenshots/01-home-capsule.png">
+        <img src="docs/screenshots/01-home-capsule.png" alt="NoraAI TextCam Home Screen — Movable floating control capsule docked beside the Nuance Labs header bar for Emma and Nora AI" width="100%" />
+      </a>
+      <br />
+      <strong>1. Docked Header Capsule</strong><br />
+      <sub>Freely movable quick-status pill docked cleanly in the top bar.</sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <a href="docs/screenshots/02-textcam-standby.png">
+        <img src="docs/screenshots/02-textcam-standby.png" alt="NoraAI TextCam Live Call Standby — Virtual Text Camera active while physical Android camera stays completely off during a Nora AI video call" width="100%" />
+      </a>
+      <br />
+      <strong>2. Virtual TextCam Active</strong><br />
+      <sub>Physical camera hardware stays off while live on call with Nora.</sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <a href="docs/screenshots/03-control-drawer.png">
+        <img src="docs/screenshots/03-control-drawer.png" alt="NoraAI TextCam Control Drawer — Switch between Text, Media, Front, and Back cameras plus offline Male and Female Silent TTS voices and quick replies" width="100%" />
+      </a>
+      <br />
+      <strong>3. Controls &amp; Silent TTS</strong><br />
+      <sub>Switch Text/Media/Cams, Male/Female Silent TTS, quick replies &amp; theme.</sub>
+    </td>
+    <td width="25%" align="center" valign="top">
+      <a href="docs/screenshots/04-live-text-feed.png">
+        <img src="docs/screenshots/04-live-text-feed.png" alt="NoraAI TextCam Live Text Broadcast — High-contrast typed message streamed at 30 FPS through the virtual camera feed alongside Silent TTS voice" width="100%" />
+      </a>
+      <br />
+      <strong>4. Live Text Broadcast</strong><br />
+      <sub>Crisp auto-sized text streamed at 30 FPS with silent voice injection.</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <sub>Tap any preview above to inspect full resolution.</sub>
+</p>
+
+---
+
 ## Download & Install (Android APK)
 
 Download the pre-built APK directly from **[GitHub Releases](https://github.com/Shroud15/NoraAI-TextCam/releases/latest)** (Android 8.0 / API 26+):
@@ -154,6 +199,9 @@ No. The app has no backend server and collects zero telemetry. Login cookies sta
 │           ├── drawable/                 # Adaptive launcher icon vectors
 │           ├── mipmap-anydpi-v26/        # Adaptive icon definitions
 │           └── values/                   # App name & Material3 DayNight theme
+├── docs/
+│   ├── social-preview.png / .svg # Repository hero banner & social preview
+│   └── screenshots/              # Studio-framed app preview screenshots
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                       # MIT License
