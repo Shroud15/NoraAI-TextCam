@@ -32,39 +32,41 @@ Nuance Labs' **Emma** and **Nora** AI personas run as a real-time browser video 
 
 ## App Previews
 
-<table>
+<table width="100%">
   <tr>
-    <td width="25%" align="center" valign="top">
+    <td width="50%" align="center" valign="top">
       <a href="docs/screenshots/01-home-capsule.png">
         <img src="docs/screenshots/01-home-capsule.png" alt="NoraAI TextCam Home Screen — Movable floating control capsule docked beside the Nuance Labs header bar for Emma and Nora AI" width="100%" />
       </a>
       <br />
       <strong>1. Docked Header Capsule</strong><br />
-      <sub>Freely movable quick-status pill docked cleanly in the top bar.</sub>
+      <sub>Movable quick status pill docked in the top bar.</sub>
     </td>
-    <td width="25%" align="center" valign="top">
+    <td width="50%" align="center" valign="top">
       <a href="docs/screenshots/02-textcam-standby.png">
         <img src="docs/screenshots/02-textcam-standby.png" alt="NoraAI TextCam Live Call Standby — Virtual Text Camera active while physical Android camera stays completely off during a Nora AI video call" width="100%" />
       </a>
       <br />
       <strong>2. Virtual TextCam Active</strong><br />
-      <sub>Physical camera hardware stays off while live on call with Nora.</sub>
+      <sub>Physical camera stays off during a live call.</sub>
     </td>
-    <td width="25%" align="center" valign="top">
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
       <a href="docs/screenshots/03-control-drawer.png">
         <img src="docs/screenshots/03-control-drawer.png" alt="NoraAI TextCam Control Drawer — Switch between Text, Media, Front, and Back cameras plus offline Male and Female Silent TTS voices and quick replies" width="100%" />
       </a>
       <br />
       <strong>3. Controls &amp; Silent TTS</strong><br />
-      <sub>Switch Text/Media/Cams, Male/Female Silent TTS, quick replies &amp; theme.</sub>
+      <sub>Switch cams, media, Male or Female TTS &amp; theme.</sub>
     </td>
-    <td width="25%" align="center" valign="top">
+    <td width="50%" align="center" valign="top">
       <a href="docs/screenshots/04-live-text-feed.png">
         <img src="docs/screenshots/04-live-text-feed.png" alt="NoraAI TextCam Live Text Broadcast — High-contrast typed message streamed at 30 FPS through the virtual camera feed alongside Silent TTS voice" width="100%" />
       </a>
       <br />
       <strong>4. Live Text Broadcast</strong><br />
-      <sub>Crisp auto-sized text streamed at 30 FPS with silent voice injection.</sub>
+      <sub>Crisp 30 FPS text feed with silent voice audio.</sub>
     </td>
   </tr>
 </table>
