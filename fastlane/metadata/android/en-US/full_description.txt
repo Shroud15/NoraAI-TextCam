@@ -1,0 +1,32 @@
+NoraAI TextCam is a free, open-source, no-root Android client for Nuance Labs (app.nuancelabs.ai) that lets you video call Emma AI and Nora AI (powered by the Nuplex full-duplex audiovisual model) without showing your face or speaking out loud.
+
+Switch live mid-call between a Virtual Text Camera, Gallery Photos and Videos (with synced silent video audio), or your physical Front and Back cameras — paired with an Offline Silent Text-to-Speech (Male / Female) virtual microphone that injects voice directly into the LiveKit WebRTC stream with zero phone speaker sound in your room.
+
+Key Features:
+
+• 4-Way Live Virtual Camera (Text | Media | Front | Back):
+  - Virtual Text Camera renders crisp, auto-sized wrapped text at 960x720 30 FPS (Dark, Light, and High-Contrast themes; Auto/S/M/L font sizes; horizontal Flip toggle; Send mode or Live keystroke mode).
+  - Physical camera hardware tracks are immediately stopped in Text and Media modes.
+  - Switch back to your physical Front or Back camera anytime mid-call without dropping the call.
+
+• Offline Silent Text-to-Speech Virtual Microphone (Silent TTS | Mic + TTS | Real Mic):
+  - Synthesizes typed replies on-device using Android Text-to-Speech (Male or Female offline English voices, with automatic pitch fallback) and injects audio directly into WebRTC via a 48 kHz Web Audio mixer — zero speaker output in your room.
+  - Physical microphone hardware tracks are immediately stopped in Silent TTS mode.
+  - Works with Google Speech Services as well as open-source offline TTS engines such as SherpaTTS, RHVoice, and eSpeak NG on GrapheneOS and de-Googled devices.
+
+• Gallery Photo & Video Streaming with Synced Audio:
+  - Pick any photo or video via Android's privacy-preserving Photo Picker (no broad storage permissions required).
+  - Includes Fit/Fill crop, Play/Pause, Replay, optional Loop (defaults to play-once for clean full-duplex turn boundaries), and mono RMS-normalized video audio routed cleanly into the call with automatic ducking during TTS.
+
+• Built for Full-Duplex AI Turn-Taking & Accessibility:
+  - Automatic "Writing... Please wait" visual indicator and once-per-draft silent TTS gap-filler while typing.
+  - 7 built-in one-tap quick-reply chips for fast responses.
+  - Movable top-bar floating status capsule, instant zero-restart Dark/Light app theme switching, and a 4-page interactive onboarding guide.
+
+Privacy & Security:
+• 100% no-root, no Xposed, no Shizuku, no Overlay or Accessibility permissions required.
+• Zero analytics, zero ad SDKs, zero third-party trackers, and zero developer backend servers.
+• Document-start WebRTC hooks and WebMessageListener bridges are strictly scoped to https://app.nuancelabs.ai.
+• Temporary TTS WAV files and staged gallery media stay in private app cache and are deleted automatically.
+
+Disclaimer: NoraAI TextCam is an independent, unofficial open-source project and is not affiliated with, endorsed by, or sponsored by Nuance Labs.

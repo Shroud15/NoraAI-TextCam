@@ -3,13 +3,17 @@ name: Android CI
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
-    name: Build Debug APK
+    name: Build & Verify APKs
     runs-on: ubuntu-latest
 
     steps:
@@ -28,12 +32,167 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Assemble Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+      - name: Configure release signing keystore (if secrets available)
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/noraai-textcam-release.jks"
+            chmod 600 "$RUNNER_TEMP/noraai-textcam-release.jks"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/noraai-textcam-release.jks" >> "$GITHUB_ENV"
+            echo "has_keystore=true" >> "$GITHUB_OUTPUT"
+            echo "Production release signing configured."
+          else
+            echo "has_keystore=false" >> "$GITHUB_OUTPUT"
+            echo "No release signing secrets found — using debug fallback for fork/PR build."
+          fi
+
+      - name: Assemble Debug & Release APKs
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew assembleDebug assembleRelease --no-daemon
+
+      - name: Prepare versioned outputs & SHA256SUMS.txt
+        id: pkg
+        run: |
+          mkdir -p release-out
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION_TAG="${GITHUB_REF_NAME}"
+          else
+            VER=$(grep -oE 'versionName\s*=\s*"[^"]+"' app/build.gradle.kts | head -n1 | cut -d'"' -f2)
+            VERSION_TAG="v${VER}"
+          fi
+          echo "version_tag=${VERSION_TAG}" >> "$GITHUB_OUTPUT"
+
+          RELEASE_APK="NoraAI-TextCam-${VERSION_TAG}-release.apk"
+          DEBUG_APK="NoraAI-TextCam-${VERSION_TAG}-debug.apk"
+          cp app/build/outputs/apk/release/app-release.apk "release-out/${RELEASE_APK}"
+          cp app/build/outputs/apk/debug/app-debug.apk "release-out/${DEBUG_APK}"
+
+          (cd release-out && sha256sum "${RELEASE_APK}" > SHA256SUMS.txt)
+          cat release-out/SHA256SUMS.txt
+
+          SHA256_VAL=$(awk '{print $1}' release-out/SHA256SUMS.txt)
+          echo "release_apk=${RELEASE_APK}" >> "$GITHUB_OUTPUT"
+          echo "release_sha256=${SHA256_VAL}" >> "$GITHUB_OUTPUT"
+
+      - name: Verify APK signature & zero Play DEPENDENCY_INFO_BLOCK
+        run: |
+          APK_PATH="release-out/${{ steps.pkg.outputs.release_apk }}"
+          APKSIGNER=$(find "${ANDROID_SDK_ROOT:-$ANDROID_HOME}/build-tools" -name apksigner 2>/dev/null | sort -V | tail -n1)
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --verbose --print-certs "$APK_PATH"
+          else
+            echo "apksigner not found in ANDROID_SDK_ROOT" >&2
+            exit 1
+          fi
+
+          python3 - "$APK_PATH" <<'PY'
+          import struct, sys
+
+          apk_path = sys.argv[1]
+          with open(apk_path, "rb") as f:
+              data = f.read()
+
+          eocd_pos = data.rfind(b"PK\x05\x06")
+          assert eocd_pos != -1, "EOCD not found"
+          cd_offset = struct.unpack_from("<I", data, eocd_pos + 16)[0]
+
+          magic_pos = cd_offset - 16
+          assert data[magic_pos:cd_offset] == b"APK Sig Block 42", "APK Signing Block missing"
+          block_size = struct.unpack_from("<Q", data, magic_pos - 8)[0]
+          block_start = cd_offset - block_size - 8
+          size_top = struct.unpack_from("<Q", data, block_start)[0]
+          assert size_top == block_size, "APK Signing Block size mismatch"
+
+          pos = block_start + 8
+          end = magic_pos - 8
+          ids = []
+          while pos < end:
+              pair_len = struct.unpack_from("<Q", data, pos)[0]
+              pair_id = struct.unpack_from("<I", data, pos + 8)[0]
+              ids.append(pair_id)
+              pos += 8 + pair_len
+
+          print("APK Signing Block IDs:", [hex(i) for i in ids])
+          assert 0x504B4453 not in ids, "ERROR: Google Play DEPENDENCY_INFO_BLOCK (0x504b4453) is present!"
+          assert 0x7109871A in ids, "ERROR: APK Signature Scheme v2 (0x7109871a) missing!"
+          print("Verified clean FOSS APK Signing Block (v2/v3 present, zero DEPENDENCY_INFO_BLOCK).")
+          PY
+
+      - name: Upload Release APK & SHA256SUMS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoraAI-TextCam-release-apk
+          path: |
+            release-out/${{ steps.pkg.outputs.release_apk }}
+            release-out/SHA256SUMS.txt
+          if-no-files-found: error
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: NoraAI-TextCam-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: release-out/NoraAI-TextCam-${{ steps.pkg.outputs.version_tag }}-debug.apk
           if-no-files-found: error
+
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ steps.signing.outputs.has_keystore }}" != "true" ]; then
+            echo "Refusing to publish tagged release without production release signing keystore!" >&2
+            exit 1
+          fi
+
+          TAG="${{ steps.pkg.outputs.version_tag }}"
+          APK_NAME="${{ steps.pkg.outputs.release_apk }}"
+          SHA256_VAL="${{ steps.pkg.outputs.release_sha256 }}"
+          APK_BYTES=$(stat -c%s "release-out/${APK_NAME}")
+          APK_MB=$(awk "BEGIN {printf \"%.2f\", ${APK_BYTES}/1048576}")
+
+          cat > release-notes.md <<EOF
+          ## NoraAI TextCam ${TAG} — Production-Signed FOSS Release
+
+          Open-source, **no-root Android app (APK)** for **[Nuance Labs (\`app.nuancelabs.ai\`)](https://app.nuancelabs.ai/)** letting you video call **Emma AI** and **Nora AI** (Nuplex) without showing your face or speaking out loud.
+
+          > **Important Upgrade Note (from v1.0.0):** Starting with **v1.1.0**, release APKs are cryptographically signed with a dedicated **4,096-bit RSA production release key** instead of the temporary debug key used in v1.0.0. If you previously installed \`v1.0.0\`, please **uninstall v1.0.0 once** before installing \`${TAG}\`. All future releases will update seamlessly in place.
+
+          ### What's New in ${TAG}
+          - **Production 4,096-bit RSA Release Signing:** Automated GitHub Actions release signing with published \`SHA256SUMS.txt\` and public signing certificate fingerprint verification.
+          - **Clean FOSS Binary (\`dependenciesInfo\` Disabled):** Stripped Google Play's encrypted \`DEPENDENCY_INFO_BLOCK\` for clean verification on IzzyOnDroid, Obtainium, and FOSS scanners.
+          - **Fastlane Metadata & Obtainium Support:** Added full \`fastlane/metadata/android/en-US/\` descriptions, changelogs, vector icon, feature graphic, and one-tap Obtainium auto-updates.
+          - **SEO Landing Page & Updated Branding:** Refreshed 1600×800 studio hero banner, social preview, expanded OEM/offline TTS documentation, and GitHub Pages landing site.
+
+          ### Download & Auto-Update (Android 8.0–16+ · No Root Required)
+          - **Direct APK:** Download **\`${APK_NAME}\`** (${APK_MB} MB) below.
+          - **One-Tap Obtainium Auto-Updates:** [Add NoraAI TextCam to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Shroud15/NoraAI-TextCam)
+          - **Project Website:** [shroud15.github.io/NoraAI-TextCam](https://shroud15.github.io/NoraAI-TextCam/)
+
+          ### Cryptographic Verification
+          - **APK SHA-256 (\`${APK_NAME}\`):** \`${SHA256_VAL}\`
+          - **Signing Certificate SHA-256:** \`6B:B2:08:E7:7C:F9:E5:8E:4F:AE:6D:17:5B:FC:0F:A1:BA:4F:7A:5E:6E:6D:2B:16:17:DD:F1:7A:D3:1F:51:BB\`
+          - Verify locally with \`sha256sum -c SHA256SUMS.txt\` and \`apksigner verify --print-certs ${APK_NAME}\`.
+          EOF
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "release-out/${APK_NAME}" "release-out/SHA256SUMS.txt" --clobber
+            gh release edit "${TAG}" --title "NoraAI TextCam ${TAG} — Production-Signed FOSS Release" --notes-file release-notes.md
+          else
+            gh release create "${TAG}" \
+              "release-out/${APK_NAME}" \
+              "release-out/SHA256SUMS.txt" \
+              --title "NoraAI TextCam ${TAG} — Production-Signed FOSS Release" \
+              --notes-file release-notes.md
+          fi
+
+      - name: Clean up temporary keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/noraai-textcam-release.jks"

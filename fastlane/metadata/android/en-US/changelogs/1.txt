@@ -1,0 +1,5 @@
+Initial open-source release of NoraAI TextCam for Nuance Labs (Emma & Nora AI):
+- 4-way live WebRTC virtual camera switcher (Text, Media, Front, Back) with physical camera stopped in Text/Media modes
+- Offline Silent TTS virtual microphone (Male/Female) with zero speaker output
+- Gallery photo & video streaming with synced mono RMS-normalized audio
+- Auto "Writing... Please wait" gap-filler, 7 quick replies, movable header capsule, Dark/Light mode, and 4-page onboarding

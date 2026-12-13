@@ -1,0 +1,5 @@
+v1.1.0 — Production-Signed FOSS Release:
+- Switched to dedicated 4,096-bit RSA production release signing with SHA256SUMS.txt (uninstall v1.0.0 once before upgrading)
+- Disabled Google Play dependenciesInfo block for clean FOSS binary verification
+- Added complete Fastlane metadata, vector icon, feature graphic, and one-tap Obtainium auto-updates
+- Upgraded branding, OEM/offline TTS docs, and project landing page

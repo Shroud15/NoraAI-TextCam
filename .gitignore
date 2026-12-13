@@ -11,8 +11,11 @@ local.properties
 *.jks
 *.keystore
 *.p12
+*.pfx
 *.pem
+*.key
 keystore.properties
+signing.properties
 
 # IDE & OS artifacts
 *.iml
@@ -28,3 +31,4 @@ Thumbs.db
 *.ap_
 *.dex
 *.zip
+SHA256SUMS.txt

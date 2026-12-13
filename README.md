@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/social-preview.png" alt="NoraAI TextCam — Open-Source No-Root Android App for Nuance Labs (Emma &amp; Nora AI) with Virtual Text Camera, Media Streaming, and Offline Silent TTS" width="100%" />
+  <img src="docs/banner.png" alt="NoraAI TextCam — Open-Source No-Root Android App for Nuance Labs (Emma &amp; Nora AI) with Virtual Text Camera, Media Streaming, and Offline Silent TTS" width="100%" />
 </p>
 
 <h1 align="center">NoraAI TextCam</h1>
@@ -17,6 +17,9 @@
   </a>
   <a href="https://github.com/Shroud15/NoraAI-TextCam/actions/workflows/android-ci.yml">
     <img src="https://github.com/Shroud15/NoraAI-TextCam/actions/workflows/android-ci.yml/badge.svg" alt="Android CI Build" />
+  </a>
+  <a href="https://shroud15.github.io/NoraAI-TextCam/">
+    <img src="https://img.shields.io/badge/Website-Live%20Page-0EA5E9?logo=githubpages&logoColor=white" alt="Project Website" />
   </a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Shroud15/NoraAI-TextCam">
     <img src="https://img.shields.io/badge/Obtainium-Auto--Update-8B5CF6?logo=android&logoColor=white" alt="Add to Obtainium" />
@@ -218,8 +221,12 @@ NoraAI TextCam requests **only 4 standard permissions** — zero storage permiss
 | `MODIFY_AUDIO_SETTINGS` | Enables clean WebRTC audio routing during live calls. | Offline TTS and video audio stay strictly inside WebRTC (zero phone speaker playback). |
 
 - **100% On-Device Hook & Synthesis:** Text rendering, offline TTS synthesis, and media staging stay exclusively inside the app's private cache directory and are cleaned up automatically on switch or exit.
+- **Clean FOSS Binary:** `dependenciesInfo` is disabled (`includeInApk = false`, `includeInBundle = false`), stripping Google Play's encrypted `DEPENDENCY_INFO_BLOCK` for clean FOSS scanner verification.
+- **Production Release Signing (`v1.1.0+`):** Release APKs are signed with a dedicated **4,096-bit RSA (`SHA256withRSA`)** key with published `SHA256SUMS.txt`. *(Upgrading from debug-signed `v1.0.0` requires a one-time uninstall before installing `v1.1.0+`.)*
+  - **Signing Certificate SHA-256:** `6B:B2:08:E7:7C:F9:E5:8E:4F:AE:6D:17:5B:FC:0F:A1:BA:4F:7A:5E:6E:6D:2B:16:17:DD:F1:7A:D3:1F:51:BB`
+  - **Verify locally:** `sha256sum -c SHA256SUMS.txt` and `apksigner verify --print-certs NoraAI-TextCam-v1.1.0-release.apk`
 - **Third-Party Service Note:** Because this app is a client for `https://app.nuancelabs.ai/`, any live video/audio stream you intentionally transmit during a call is sent directly to Nuance Labs under your own session and subject to Nuance Labs' privacy policy.
-- **Security Policy:** See [SECURITY.md](SECURITY.md) for vulnerability reporting and APK verification details.
+- **Security Policy:** See [SECURITY.md](SECURITY.md) for vulnerability reporting and full verification details.
 
 ---
 
@@ -259,10 +266,12 @@ Your device likely only has one offline English voice installed (the app automat
 .
 ├── .github/
 │   ├── ISSUE_TEMPLATE/           # Bug report & feature request templates
-│   └── workflows/android-ci.yml  # GitHub Actions CI build workflow
+│   └── workflows/
+│       ├── android-ci.yml        # Signed FOSS APK builds, verification & tag releases
+│       └── pages.yml             # Zero-duplication GitHub Pages landing site deploy
 ├── app/
 │   ├── README.md                 # Module-level architecture & bridge documentation
-│   ├── build.gradle.kts          # App module Gradle config (compileSdk 36, minSdk 26)
+│   ├── build.gradle.kts          # Gradle config (compileSdk 36, minSdk 26, FOSS signing)
 │   └── src/main/
 │       ├── AndroidManifest.xml
 │       ├── assets/
@@ -281,8 +290,15 @@ Your device likely only has one offline English voice installed (the app automat
 │           ├── mipmap-anydpi-v26/        # Adaptive icon definitions
 │           └── values/                   # App name & Material3 DayNight theme
 ├── docs/
-│   ├── social-preview.png / .svg # Repository hero banner & social preview
+│   ├── banner.png                # 1600×800 studio hero banner
+│   ├── social-preview.png / .svg # 1280×640 GitHub Social Preview & vector master
 │   └── screenshots/              # Studio-framed app preview screenshots
+├── fastlane/
+│   └── metadata/android/en-US/   # Store metadata, changelogs, 512px icon & 1024×500 graphic
+├── site/
+│   ├── index.html                # SEO-optimized zero-tracker GitHub Pages landing page
+│   ├── robots.txt
+│   └── sitemap.xml
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE                       # MIT License

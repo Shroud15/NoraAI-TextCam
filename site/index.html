@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoraAI TextCam — Open-Source No-Root Android App for Nuance Labs (Emma &amp; Nora AI)</title>
+  <meta name="description" content="Free, open-source, no-root Android APK for Nuance Labs (Emma &amp; Nora AI / Nuplex at app.nuancelabs.ai). Video call without showing your face or speaking out loud using a WebRTC Virtual Text &amp; Media Camera, Offline Silent TTS (Male/Female), and synced video audio." />
+  <meta name="keywords" content="NoraAI TextCam, Nuance Labs Android app, Nora AI APK, Emma AI APK, Nuplex, virtual camera Android no root, offline silent TTS virtual microphone, WebRTC virtual camera, accessibility AI video call, FOSS Android app" />
+  <meta name="theme-color" content="#070B12" />
+  <link rel="canonical" href="https://shroud15.github.io/NoraAI-TextCam/" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NoraAI TextCam" />
+  <meta property="og:title" content="NoraAI TextCam — No-Root Android App for Nuance Labs (Emma &amp; Nora AI)" />
+  <meta property="og:description" content="Talk to Emma &amp; Nora AI without showing your face or speaking out loud. WebRTC Virtual Text &amp; Media Camera, Offline Silent TTS virtual mic (Male/Female), synced video audio, zero trackers." />
+  <meta property="og:url" content="https://shroud15.github.io/NoraAI-TextCam/" />
+  <meta property="og:image" content="https://shroud15.github.io/NoraAI-TextCam/assets/social-preview.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="NoraAI TextCam — Open-Source No-Root Android App for Nuance Labs (Emma &amp; Nora AI)" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NoraAI TextCam — No-Root Android App for Nuance Labs (Emma &amp; Nora AI)" />
+  <meta name="twitter:description" content="Open-source, zero-tracker Android APK with Virtual Text &amp; Media Camera, Offline Silent TTS (Male/Female), and synced video audio for app.nuancelabs.ai." />
+  <meta name="twitter:image" content="https://shroud15.github.io/NoraAI-TextCam/assets/social-preview.png" />
+
+  <!-- Structured Data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NoraAI TextCam",
+    "alternateName": "Nuance Labs Android Client (Emma & Nora AI)",
+    "description": "Open-source, no-root Android client for Nuance Labs (app.nuancelabs.ai — Emma AI & Nora AI / Nuplex) featuring a 4-way WebRTC Virtual Text & Media Camera, Offline Silent TTS virtual microphone (Male/Female), and mono RMS-normalized synced video audio.",
+    "applicationCategory": "CommunicationApplication",
+    "operatingSystem": "Android 8.0+",
+    "softwareVersion": "1.1.0",
+    "url": "https://shroud15.github.io/NoraAI-TextCam/",
+    "downloadUrl": "https://github.com/Shroud15/NoraAI-TextCam/releases/latest",
+    "codeRepository": "https://github.com/Shroud15/NoraAI-TextCam",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "image": "https://shroud15.github.io/NoraAI-TextCam/assets/social-preview.png",
+    "screenshot": [
+      "https://shroud15.github.io/NoraAI-TextCam/assets/screenshots/01-home-capsule.png",
+      "https://shroud15.github.io/NoraAI-TextCam/assets/screenshots/02-textcam-standby.png",
+      "https://shroud15.github.io/NoraAI-TextCam/assets/screenshots/03-control-drawer.png",
+      "https://shroud15.github.io/NoraAI-TextCam/assets/screenshots/04-live-text-feed.png"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "Shroud15",
+      "url": "https://github.com/Shroud15"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "4-Way Live WebRTC Virtual Camera (Text, Media, Front, Back)",
+      "Offline Silent Text-to-Speech Virtual Microphone (Male / Female) with zero speaker output",
+      "Gallery Photo and Video Streaming with Mono RMS-Normalized Synced Audio",
+      "Automatic Writing Please Wait Gap-Filler and 7 One-Tap Quick Replies",
+      "No Root, No Xposed, No Shizuku, Zero Trackers"
+    ]
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is there an official Android app or APK for Nuance Labs (Emma & Nora AI)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nuance Labs currently provides Emma and Nora as a web experience at app.nuancelabs.ai. NoraAI TextCam is an independent, open-source, no-root Android client built to add a virtual text and media camera plus offline silent TTS microphone controls on top of the web call."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I talk to Emma or Nora AI without showing my face or turning on my real camera?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. In Text or Media mode, NoraAI TextCam immediately stops your physical Android camera tracks and streams either a crisp 960x720 30 FPS Virtual Text Camera card or a photo/video chosen from your gallery."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I type to Emma and Nora AI instead of speaking out loud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. In Silent TTS mode, your physical microphone is completely stopped. Type your reply, choose Male or Female voice, and tap Speak — Android synthesizes speech offline and injects it directly into the LiveKit WebRTC call with zero sound from your phone speakers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does NoraAI TextCam require root, Magisk, LSPosed, or Shizuku?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. NoraAI TextCam works on stock, unrooted Android 8.0 through Android 16+ devices using standard Android WebView and Jetpack Compose with zero root, Xposed, Shizuku, or overlay permissions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I show gallery photos and videos with audio to Emma and Nora AI on Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Pick any image or video using Android's system Photo Picker (zero broad storage permissions). Videos stream at 30 FPS while their audio track is loudness-normalized to mono and piped cleanly into the WebRTC call."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does NoraAI TextCam work on GrapheneOS or de-Googled Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. NoraAI TextCam has zero Google Play Services dependencies and works with open-source offline TTS engines like SherpaTTS, RHVoice, and eSpeak NG."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I verify the downloaded APK is authentic and clean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every release starting with v1.1.0 is built transparently via GitHub Actions, signed with a 4,096-bit RSA release key with Google Play dependenciesInfo disabled, and ships with SHA256SUMS.txt and a documented SHA-256 signing certificate fingerprint."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070B12;
+      --bg-elevated: #0E1523;
+      --card: #111927;
+      --border: #1F2D42;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #38BDF8;
+      --cyan-soft: rgba(56, 189, 248, 0.13);
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.13);
+      --purple: #C084FC;
+      --purple-soft: rgba(192, 132, 252, 0.13);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.13);
+      --radius: 16px;
+      --maxw: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(900px 520px at 15% -5%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(700px 440px at 90% 5%, rgba(99, 102, 241, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 18, 0.82);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.45);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .brand span { color: var(--cyan); }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+    nav a { color: var(--muted); font-weight: 600; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 32px;
+      text-align: center;
+    }
+    .banner-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      margin-bottom: 28px;
+      background: #0A0D12;
+    }
+    .banner-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(15, 23, 42, 0.85);
+      color: #7DD3FC;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+    h1 {
+      margin: 0 auto 14px;
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      max-width: 820px;
+    }
+    .lead {
+      margin: 0 auto 26px;
+      max-width: 740px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .lead strong { color: var(--text); }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #22C55E, #16A34A);
+      color: #041309;
+      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.25);
+    }
+    .btn-obtainium {
+      background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(139, 92, 246, 0.25);
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--cyan); }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+    .disclaimer {
+      margin: 18px auto 0;
+      max-width: 720px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    section + section { border-top: 1px solid rgba(31, 45, 66, 0.65); }
+    .sec-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 30px;
+    }
+    .sec-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      letter-spacing: -0.02em;
+    }
+    .sec-head p { margin: 0; color: var(--muted); }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .pill-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .tag-green { background: var(--green-soft); color: var(--green); border: 1px solid rgba(34,197,94,0.4); }
+    .tag-cyan { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(56,189,248,0.4); }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid rgba(192,132,252,0.4); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    /* Screenshots */
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      text-align: center;
+    }
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .shot-card strong { display: block; font-size: 0.96rem; margin-bottom: 2px; }
+    .shot-card span { color: var(--muted); font-size: 0.84rem; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(31, 45, 66, 0.85);
+    }
+    th {
+      background: #0D1422;
+      color: var(--text);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    td:last-child { color: #BBF7D0; font-weight: 600; }
+
+    /* OEM list */
+    .oem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    /* Verification box */
+    .verify-box {
+      background: #0B111D;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    pre, code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    pre {
+      margin: 12px 0 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: #06090F;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-size: 0.84rem;
+      color: #BAE6FD;
+    }
+    .fp {
+      word-break: break-all;
+      color: #7DD3FC;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 840px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    details[open] { border-color: rgba(56, 189, 248, 0.5); }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.99rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      color: var(--cyan);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 22px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 640px) {
+      nav { display: none; }
+      .hero { padding-top: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/icon.png" alt="NoraAI TextCam icon" width="32" height="32" />
+        NoraAI <span>TextCam</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Previews</a>
+        <a href="#compare">Compare</a>
+        <a href="#oem-tips">OEM &amp; TTS</a>
+        <a href="#verify">Verify APK</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/Shroud15/NoraAI-TextCam" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="banner-frame">
+          <img src="assets/banner.png" width="1600" height="800" alt="NoraAI TextCam — Open-Source No-Root Android App for Nuance Labs (Emma &amp; Nora AI) with Virtual Text &amp; Media Camera, Offline Silent TTS, and Synced Video Audio" />
+        </div>
+
+        <div class="eyebrow"><span class="dot"></span> Open-Source FOSS Android APK · No Root Required</div>
+        <h1>Talk to Emma &amp; Nora AI Without Showing Your Face or Speaking Out Loud</h1>
+        <p class="lead">
+          <strong>NoraAI TextCam</strong> is an open-source, zero-tracker Android client for
+          <strong>Nuance Labs (<code>app.nuancelabs.ai</code> / Nuplex)</strong>. Swap live mid-call between a
+          <strong>960×720 Virtual Text Camera</strong>, <strong>Gallery Photos &amp; Videos</strong> with synced audio, or your real cameras — paired with an <strong>Offline Silent TTS (Male / Female)</strong> virtual microphone.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/Shroud15/NoraAI-TextCam/releases/latest" rel="noopener">
+            Download Latest APK (v1.1.0)
+          </a>
+          <a class="btn btn-obtainium" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Shroud15/NoraAI-TextCam" rel="noopener">
+            Add to Obtainium (Auto-Updates)
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/Shroud15/NoraAI-TextCam" rel="noopener">
+            View Source on GitHub
+          </a>
+        </div>
+
+        <div class="meta-strip">
+          <span>Android 8.0–16+</span>
+          <span>·</span>
+          <span>No Root / No Shizuku</span>
+          <span>·</span>
+          <span>RSA-4096 Signed FOSS APK</span>
+          <span>·</span>
+          <span>Zero Trackers · MIT License</span>
+        </div>
+
+        <p class="disclaimer">
+          <strong>Disclaimer:</strong> NoraAI TextCam is an independent, unofficial open-source accessibility and privacy client. It is not affiliated with, endorsed by, or sponsored by Nuance Labs.
+        </p>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Built for Privacy, Accessibility &amp; Full-Duplex AI Video Calls</h2>
+          <p>Every feature runs 100% locally on your Android device — no root, no Xposed, no overlay permissions, and no developer servers.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill-tag tag-green">Virtual Camera</span>
+            <h3>4-Way Live Camera Switcher</h3>
+            <p>Switch seamlessly mid-call across <strong>Text</strong>, <strong>Media</strong>, <strong>Front</strong>, and <strong>Back</strong> cameras. In Text and Media modes, your physical camera tracks are immediately stopped while a 960×720 30 FPS canvas stream stays live.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill-tag tag-cyan">Silent Voice</span>
+            <h3>Offline Silent TTS Virtual Mic</h3>
+            <p>Type instead of speaking out loud. Android <code>TextToSpeech</code> synthesizes Male or Female offline English voices directly into a 48 kHz Web Audio mixer routed to LiveKit — zero phone speaker output and physical mic stopped in Silent TTS mode.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill-tag tag-purple">Photos &amp; Videos</span>
+            <h3>Gallery Media + Synced Audio</h3>
+            <p>Pick photos or videos through Android's privacy-safe Photo Picker (no broad storage permission). Videos stream at 30 FPS with anti-phase-safe, mono RMS-normalized audio piped straight into the call and auto-ducked whenever TTS speaks.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill-tag tag-amber">Turn-Taking</span>
+            <h3>Auto “Writing... Please wait”</h3>
+            <p>Prevents Nuplex full-duplex interruptions while you compose. Displays an animated typing card on video and injects a brief once-per-draft silent TTS cue after 650 ms, plus 7 built-in one-tap quick replies.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill-tag tag-cyan">Native Compose UI</span>
+            <h3>Movable Capsule &amp; Dark/Light Mode</h3>
+            <p>Compact floating status capsule docked neatly beside the top header bar and draggable anywhere on screen. Instant zero-restart Dark/Light theme switching across controls, system bars, and WebView.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill-tag tag-green">Clean FOSS</span>
+            <h3>Zero Trackers &amp; Origin-Scoped Hooks</h3>
+            <p>Requires only 4 standard permissions (Internet, Camera, Microphone, Audio Settings), disables Google Play <code>dependenciesInfo</code>, and restricts WebView hooks exclusively to <code>https://app.nuancelabs.ai</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <div class="sec-head">
+          <h2>App Previews</h2>
+          <p>Clean Jetpack Compose controls layered smoothly over the full-screen Nuance Labs call interface.</p>
+        </div>
+
+        <div class="shot-grid">
+          <figure class="shot-card">
+            <a href="assets/screenshots/01-home-capsule.png">
+              <img src="assets/screenshots/01-home-capsule.png" loading="lazy" alt="NoraAI TextCam Home Screen with movable docked header capsule beside Nuance Labs header for Emma and Nora AI" />
+            </a>
+            <strong>1. Docked Header Capsule</strong>
+            <span>Movable pill beside top bar</span>
+          </figure>
+          <figure class="shot-card">
+            <a href="assets/screenshots/02-textcam-standby.png">
+              <img src="assets/screenshots/02-textcam-standby.png" loading="lazy" alt="NoraAI TextCam Virtual Text Camera standby feed during live Nora AI video call with physical camera turned off" />
+            </a>
+            <strong>2. Virtual TextCam Active</strong>
+            <span>Physical camera completely off</span>
+          </figure>
+          <figure class="shot-card">
+            <a href="assets/screenshots/03-control-drawer.png">
+              <img src="assets/screenshots/03-control-drawer.png" loading="lazy" alt="NoraAI TextCam control drawer showing Text, Media, Front, Back cameras plus Male and Female Silent TTS controls" />
+            </a>
+            <strong>3. Controls &amp; Silent TTS</strong>
+            <span>Live source, TTS &amp; media hub</span>
+          </figure>
+          <figure class="shot-card">
+            <a href="assets/screenshots/04-live-text-feed.png">
+              <img src="assets/screenshots/04-live-text-feed.png" loading="lazy" alt="NoraAI TextCam live 30 FPS high-contrast text broadcast paired with offline Silent TTS audio" />
+            </a>
+            <strong>4. Live Text Broadcast</strong>
+            <span>Crisp 30 FPS text + silent voice</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="sec-head">
+          <h2>How NoraAI TextCam Compares</h2>
+          <p>Why a dedicated no-root WebView WebRTC client beats browser tabs and risky root virtual camera hacks.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Mobile Browser</th>
+                <th>Root Virtual Cam (Magisk / LSPosed)</th>
+                <th>NoraAI TextCam</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Works on stock unrooted Android</td>
+                <td>Yes</td>
+                <td>No (requires unlocked bootloader &amp; root)</td>
+                <td>Yes (Android 8.0–16+)</td>
+              </tr>
+              <tr>
+                <td>Virtual Text Camera (Real Cam OFF)</td>
+                <td>No</td>
+                <td>No</td>
+                <td>Yes (960×720 @ 30 FPS)</td>
+              </tr>
+              <tr>
+                <td>Offline Silent TTS Virtual Microphone</td>
+                <td>No</td>
+                <td>No</td>
+                <td>Yes (Male/Female, zero speaker sound)</td>
+              </tr>
+              <tr>
+                <td>Gallery Photos &amp; Videos + Synced Audio</td>
+                <td>No</td>
+                <td>Video only (usually silent)</td>
+                <td>Yes (Photos + Videos + RMS mono audio)</td>
+              </tr>
+              <tr>
+                <td>Auto “Writing... Please wait” Cue</td>
+                <td>No</td>
+                <td>No</td>
+                <td>Yes (Visual + Silent TTS)</td>
+              </tr>
+              <tr>
+                <td>Mid-Call Source Switching</td>
+                <td>Front / Back only</td>
+                <td>Often requires app restart</td>
+                <td>Instant (Text / Media / Front / Back)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="oem-tips">
+      <div class="container">
+        <div class="sec-head">
+          <h2>OEM &amp; Offline TTS Setup Tips</h2>
+          <p>Get the cleanest Silent TTS voices and WebRTC stability across every Android ecosystem.</p>
+        </div>
+
+        <div class="oem-grid">
+          <div class="card">
+            <h3>Google Pixel &amp; Stock Android</h3>
+            <p>Works out of the box. Visit <em>Settings → System → Languages → Text-to-speech output</em> to download offline English voice data for distinct Male &amp; Female voices.</p>
+          </div>
+          <div class="card">
+            <h3>Samsung One UI</h3>
+            <p>If Male and Female sound similar on Samsung TTS, switch preferred engine in <em>Settings → General management → Text-to-speech</em> to <strong>Speech Recognition and Synthesis from Google</strong> or <strong>SherpaTTS</strong>.</p>
+          </div>
+          <div class="card">
+            <h3>Xiaomi (HyperOS / MIUI)</h3>
+            <p>Set battery optimization for your TTS engine to <strong>No restrictions</strong> under <em>Settings → Additional settings → Accessibility → Text-to-speech output</em> to prevent background synthesis kills.</p>
+          </div>
+          <div class="card">
+            <h3>GrapheneOS / De-Googled Android</h3>
+            <p>Zero Play Services required. Install an open-source offline TTS engine such as <strong>SherpaTTS</strong> (Piper neural voices), <strong>RHVoice</strong>, or <strong>eSpeak NG</strong> and select it in system Speech settings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="verify">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Cryptographic Release Verification</h2>
+          <p>Every v1.1.0+ release APK is signed in CI with a dedicated 4,096-bit RSA key and zero Google Play <code>DEPENDENCY_INFO_BLOCK</code>.</p>
+        </div>
+
+        <div class="verify-box">
+          <p style="margin:0 0 8px;"><strong>Package ID:</strong> <code>com.nuancetextcam.app</code></p>
+          <p style="margin:0 0 8px;"><strong>Public Signing Certificate SHA-256 Fingerprint:</strong><br />
+            <span class="fp">6B:B2:08:E7:7C:F9:E5:8E:4F:AE:6D:17:5B:FC:0F:A1:BA:4F:7A:5E:6E:6D:2B:16:17:DD:F1:7A:D3:1F:51:BB</span>
+          </p>
+          <pre><code>sha256sum -c SHA256SUMS.txt
+apksigner verify --print-certs NoraAI-TextCam-v1.1.0-release.apk</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers about privacy, silent voice calls, media sharing, and troubleshooting.</p>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Is there an official Android app for Nuance Labs (Emma &amp; Nora AI)?</summary>
+            <p>No — Nuance Labs currently offers Emma and Nora as a web experience at <code>app.nuancelabs.ai</code>. NoraAI TextCam is an independent, open-source Android client designed to add virtual camera, gallery media sharing, and offline silent TTS controls.</p>
+          </details>
+          <details>
+            <summary>Are my physical camera and microphone truly turned off in Text + Silent TTS mode?</summary>
+            <p>Yes. Switching to <strong>Text</strong> or <strong>Media</strong> immediately invokes <code>.stop()</code> on physical camera tracks, and <strong>Silent TTS</strong> immediately invokes <code>.stop()</code> on physical microphone tracks so hardware sensors stay off.</p>
+          </details>
+          <details>
+            <summary>Why do videos stop after playing once (Loop: OFF by default)?</summary>
+            <p>Nuplex is a full-duplex audiovisual AI that waits for a clean silence boundary before speaking. Play-once default lets Emma or Nora respond right after your clip ends; tap <strong>Replay</strong> or toggle <strong>Loop: ON</strong> anytime.</p>
+          </details>
+          <details>
+            <summary>Why do I need to uninstall v1.0.0 before installing v1.1.0?</summary>
+            <p>v1.0.0 was signed with an initial debug key. Starting with v1.1.0, releases use a permanent 4,096-bit RSA production signing key. Uninstall v1.0.0 once, install v1.1.0, and all future versions (including via Obtainium) will update seamlessly in place.</p>
+          </details>
+          <details>
+            <summary>How do I fix login or WebRTC video issues?</summary>
+            <p>Update <strong>Android System WebView</strong> to the latest version, grant both Camera and Microphone permissions (required by WebView to open WebRTC streams), and use <strong>⋮ → Clear Cache &amp; Reload</strong> if a session stalls.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/Shroud15/NoraAI-TextCam">GitHub Repository</a>
+        <a href="https://github.com/Shroud15/NoraAI-TextCam/releases/latest">Latest Release</a>
+        <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Shroud15/NoraAI-TextCam">Obtainium</a>
+        <a href="https://github.com/Shroud15/NoraAI-TextCam/discussions">Discussions</a>
+        <a href="https://github.com/Shroud15/NoraAI-TextCam/blob/main/SECURITY.md">Security Policy</a>
+        <a href="https://github.com/Shroud15/NoraAI-TextCam/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/Shroud15/NoraAI-TextCam/blob/main/LICENSE">MIT License</a>
+      </div>
+      <p style="margin:0;">NoraAI TextCam · Open-source Android client by Shroud15 · Zero analytics, zero trackers · Independent project not affiliated with Nuance Labs.</p>
+    </div>
+  </footer>
+</body>
+</html>

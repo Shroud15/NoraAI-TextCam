@@ -1,0 +1,54 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'site/**'
+      - 'docs/**'
+      - 'fastlane/metadata/android/en-US/images/icon.png'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Deploy Landing Site
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble _site reusing repository image assets
+        run: |
+          mkdir -p _site/assets/screenshots
+          cp site/index.html site/robots.txt site/sitemap.xml _site/
+          cp docs/banner.png _site/assets/banner.png
+          cp docs/social-preview.png _site/assets/social-preview.png
+          cp fastlane/metadata/android/en-US/images/icon.png _site/assets/icon.png
+          cp docs/screenshots/*.png _site/assets/screenshots/
+          ls -la _site _site/assets _site/assets/screenshots
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
