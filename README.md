@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/social-preview.png" alt="NoraAI TextCam — Open-Source Android App for Nuance Labs (Emma &amp; Nora AI)" width="100%" />
+</p>
+
 # NoraAI TextCam — Android App for Nuance Labs (Emma & Nora AI)
 
 [![Android CI](https://github.com/Shroud15/NoraAI-TextCam/actions/workflows/android-ci.yml/badge.svg)](https://github.com/Shroud15/NoraAI-TextCam/actions/workflows/android-ci.yml)
