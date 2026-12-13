@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle minimalist camera viewfinder corners -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M29,37 L29,31 Q29,29 31,29 L37,29"
+        android:strokeWidth="2.2"
+        android:strokeColor="#475569"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M71,29 L77,29 Q79,29 79,31 L79,37"
+        android:strokeWidth="2.2"
+        android:strokeColor="#475569"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M29,71 L29,77 Q29,79 31,79 L37,79"
+        android:strokeWidth="2.2"
+        android:strokeColor="#475569"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M71,79 L77,79 Q79,79 79,77 L79,71"
+        android:strokeWidth="2.2"
+        android:strokeColor="#475569"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Original dual-ribbon wave motif: cool ice-cyan counter-wave (voice/TTS channel) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M25,54 C33,54 37,68 45,68 C53,68 55,42 63,42 C70,42 73,54 83,54"
+        android:strokeWidth="4.6"
+        android:strokeColor="#38BDF8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Primary pearl-white harmonic wave (video/text channel) creating an original aperture loop -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M25,54 C34,54 38,39 46,39 C55,39 58,65 66,65 C74,65 76,54 83,54"
+        android:strokeWidth="5.0"
+        android:strokeColor="#F8FAFC"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Crisp luminous center focus dot -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M54,50.5a3.5,3.5 0 1,0 0,7a3.5,3.5 0 1,0 0,-7z" />
+</vector>
