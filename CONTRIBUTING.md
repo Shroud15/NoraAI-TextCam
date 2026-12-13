@@ -1,6 +1,6 @@
 # Contributing to NoraAI TextCam
 
-Thank you for your interest in contributing to **NoraAI TextCam**!
+Thank you for helping improve **NoraAI TextCam** — the open-source, no-root Android virtual camera and offline silent TTS client for **Nuance Labs (Emma & Nora AI / Nuplex)**!
 
 ## Development Setup
 
@@ -9,7 +9,7 @@ Thank you for your interest in contributing to **NoraAI TextCam**!
    git clone https://github.com/Shroud15/NoraAI-TextCam.git
    cd NoraAI-TextCam
    ```
-2. Ensure **JDK 17** and **Android SDK (API 36)** are installed.
+2. Install **JDK 17** and **Android SDK (API 36, `minSdk = 26`)**.
 3. Verify the project builds cleanly:
    ```bash
    ./gradlew assembleDebug
@@ -17,15 +17,18 @@ Thank you for your interest in contributing to **NoraAI TextCam**!
 
 ## Pull Request Guidelines
 
-- Keep changes focused and well-structured.
+- Keep changes focused, clean, and well-tested.
 - Follow official Kotlin coding conventions (`kotlin.code.style=official`).
-- Never commit `local.properties`, signing keystores (`*.jks` / `*.keystore`), personal credentials, or compiled APKs.
-- Keep `README.md` and `app/README.md` updated whenever features, permissions, or architecture change.
-- Test on a physical Android device when modifying WebView behavior, `virtual_cam_hook.js`, TTS synthesis, or Compose gestures.
+- Maintain strict **zero-tracker, on-device privacy**: do not add analytics, telemetry, ads, or proprietary SDKs.
+- Keep `virtual_cam_hook.js` and `WebMessageListener` strictly origin-scoped to `https://app.nuancelabs.ai`.
+- Never commit `local.properties`, signing keystores (`*.jks`, `*.keystore`, `*.p12`), `keystore.properties`, personal credentials, or compiled APKs.
+- Keep `README.md`, `app/README.md`, `CHANGELOG.md`, and `SECURITY.md` synced whenever features, permissions, or architecture change.
+- Test on a physical Android device when changing WebView behavior, `virtual_cam_hook.js`, offline TTS synthesis, or Jetpack Compose gestures.
 
 ## Reporting Bugs & Suggesting Features
 
-Please use the GitHub Issue templates under `.github/ISSUE_TEMPLATE/` and include your Android version, device model, Android System WebView version, and relevant `logcat` output (`adb logcat -s NuanceTextCam:V`).
+- **Bugs & Device Compatibility:** Use the [Bug Report template](.github/ISSUE_TEMPLATE/bug_report.md) and include your device model, Android version, OEM skin (One UI, HyperOS, Pixel, GrapheneOS, etc.), Android System WebView version, TTS engine, and relevant `logcat` output (`adb logcat -d -s NuanceTextCam:V AndroidRuntime:E`).
+- **Feature Requests:** Use the [Feature Request template](.github/ISSUE_TEMPLATE/feature_request.md).
 
 ## License
 
