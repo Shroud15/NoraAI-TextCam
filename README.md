@@ -17,7 +17,7 @@ An open-source Android client for **`https://app.nuancelabs.ai/`** with a built-
 
 Download the latest APK directly from **[GitHub Releases](https://github.com/Shroud15/NoraAI-TextCam/releases/latest)** (Android 8.0 / API 26+ required):
 
-1. Download **`NoraAI-TextCam-v1.0.0-debug.apk`** from the latest release.
+1. Download **`NoraAI-TextCam-v1.0.0-release.apk`** (recommended) — or **`NoraAI-TextCam-v1.0.0-debug.apk`** for debugging — from the latest release.
 2. Allow **Install unknown apps** for your browser/file manager if prompted, then install.
 3. Open **NoraAI TextCam**, complete the quick 4-step onboarding (choose Dark/Light mode, Male/Female Silent TTS voice, and grant Camera & Microphone permissions), and sign in.
 
