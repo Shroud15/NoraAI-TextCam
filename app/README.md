@@ -1,18 +1,18 @@
 # `app` Module (`com.nuancetextcam.app`)
 
-Android application module for **NoraAI TextCam**, built with Kotlin, Jetpack Compose (Material 3), and AndroidX WebKit (`1.12.1`).
+Android application module for **NoraAI TextCam** — an unofficial, no-root Android WebRTC client for **Nuance Labs (`app.nuancelabs.ai` — Emma & Nora AI / Nuplex)** built with Kotlin, Jetpack Compose (Material 3), and AndroidX WebKit (`1.12.1`).
 
 ## Key Components
 
 | File | Responsibility |
 | --- | --- |
 | `MainActivity.kt` | Activity host, runtime `CAMERA` / `RECORD_AUDIO` permission handling, Android Photo Picker launchers, system bar theming, and Compose UI state wiring. |
-| `NuanceWebViewManager.kt` | Configures WebView (`DOCUMENT_START_SCRIPT`, `WEB_MESSAGE_LISTENER`, sanitized Chrome Mobile UA & `Sec-CH-UA` brands, third-party cookies, OAuth popup `Dialog`, algorithmic darkening), stages picked media locally, and serves same-origin HTTP `200`/`206` streams. |
-| `assets/virtual_cam_hook.js` | Injected at document start exclusively on `https://app.nuancelabs.ai`. Wraps `getUserMedia` / `enumerateDevices`, renders the `960×720` 30 FPS canvas compositor (`text`, `media`, `front`, `back`), and manages the 48 kHz Web Audio API mixer (`ttsGain`, `videoAudioGain`, `realMicGain`, mono RMS loudness normalization). |
-| `TtsSynthesizer.kt` | Synthesizes typed text offline via `TextToSpeech.synthesizeToFile()` into temporary WAV files, picking installed offline English Male or Female voices (with pitch fallback) and delivering Base64 audio to the WebView mixer. |
-| `TextCamOverlay.kt` | Draggable top-bar floating capsule (`60dp` right margin, `14dp` top offset default) and compact bottom control panel. |
-| `OnboardingScreen.kt` | 4-page swipeable onboarding walkthrough with live Dark/Light preview, Male/Female TTS voice setup, and permission status. |
-| `AppTheme.kt` | Shared `DarkAppPalette` and `LightAppPalette` color systems. |
+| `NuanceWebViewManager.kt` | Configures Android WebView (`DOCUMENT_START_SCRIPT`, `WEB_MESSAGE_LISTENER`, Chrome Mobile UA & `Sec-CH-UA` brand normalization, third-party cookies, OAuth popup `Dialog`, algorithmic darkening), stages picked gallery photos/videos locally, and serves same-origin HTTP `200`/`206` streams. |
+| `assets/virtual_cam_hook.js` | Injected at document start exclusively on `https://app.nuancelabs.ai` before `webrtc-adapter` and LiveKit load. Wraps `navigator.mediaDevices.getUserMedia` / `enumerateDevices`, drives the `960×720` 30 FPS `canvas.captureStream()` virtual camera compositor (`text`, `media`, `front`, `back`), and manages the 48 kHz Web Audio API `MediaStreamAudioDestinationNode` virtual microphone (`ttsGain`, `videoAudioGain`, `realMicGain`, mono RMS loudness normalization). |
+| `TtsSynthesizer.kt` | Synthesizes typed text offline via Android `TextToSpeech.synthesizeToFile()` into temporary WAV files, picking installed offline English Male or Female voices (with pitch fallback) and delivering Base64 audio silently into the WebRTC mixer. |
+| `TextCamOverlay.kt` | Draggable top-bar floating capsule (`60dp` right margin, `14dp` top offset default) and compact bottom control panel for live source, voice, media, and theme switching. |
+| `OnboardingScreen.kt` | 4-page swipeable onboarding walkthrough with live Dark/Light preview, Male/Female Silent TTS voice setup, and permission status. |
+| `AppTheme.kt` | Shared `DarkAppPalette` and `LightAppPalette` Material 3 color systems. |
 | `TextCamModels.kt` | Immutable `TextCamUiState` and enums (`CamSource`, `AudioSource`, `TtsVoiceGender`, `CardTheme`, `FontScale`, `MediaKind`). |
 | `PrefsManager.kt` | `SharedPreferences` persistence for theme, camera/audio modes, TTS gender, auto-wait, and onboarding completion. |
 
